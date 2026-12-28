@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Expense extends Model
 {
-        protected $fillable = ['title', 'category', 'amount', 'spent_at'];
+        protected $fillable = ['user_id', 'title', 'category', 'amount', 'spent_at'];
 }

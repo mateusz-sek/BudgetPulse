@@ -8,8 +8,11 @@
         body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; margin: 0; padding: 40px 16px; }
         .container { max-width: 820px; margin: 0 auto; }
         .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+        .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         h1 { margin: 0; font-size: 26px; color: #0f172a; }
         .badge { background: #059669; color: #fff; padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 15px; }
+        .btn-logout { background: #e2e8f0; color: #0f172a; border: none; padding: 10px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+        .btn-logout:hover { background: #cbd5e1; }
         .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 24px; }
         .card h2 { margin: 0 0 16px 0; font-size: 18px; }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
@@ -29,8 +32,16 @@
     <div class="container">
         <div class="header">
             <h1>BudgetPulse</h1>
-            <div class="badge">
-                Suma wydatków: {{ number_format($total, 2, ',', ' ') }} zł
+            <div class="header-right">
+                <div class="badge">
+                    Suma wydatków: {{ number_format($total, 2, ',', ' ') }} zł
+                </div>
+                <form method="POST" action="{{ route('logout') }}" style="margin: 0;">
+                    @csrf
+                    <button type="submit" class="btn-logout">
+                        Wyloguj ({{ auth()->user()->name }})
+                    </button>
+                </form>
             </div>
         </div>
 
@@ -80,7 +91,7 @@
                     @empty
                         <tr>
                             <td colspan="5" class="empty">
-                                Brak zapisanych wydatków. Dodaj pierwszy powyżej.
+                                Brak zapisanych wydatków na tym koncie. Dodaj pierwszy powyżej.
                             </td>
                         </tr>
                     @endforelse
